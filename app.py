@@ -288,6 +288,7 @@ def receber_mensagem():
         mensagem_obj = value["messages"][0]
         numero       = mensagem_obj["from"]
         tipo         = mensagem_obj["type"]
+        message_id   = mensagem_obj.get("id", "sem-id")
 
         # ── Bloqueia números na lista negra ──
         if numero in NUMEROS_BLOQUEADOS:
