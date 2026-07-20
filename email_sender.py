@@ -11,7 +11,7 @@ import requests
 from datetime import datetime
 
 RESEND_API_KEY     = os.environ.get("RESEND_API_KEY")
-EMAIL_REMETENTE    = os.environ.get("EMAIL_REMETENTE", "sofia@optalife.com.br")
+EMAIL_REMETENTE    = os.environ.get("EMAIL_REMETENTE", "olivia@optalife.com.br")
 EMAIL_DESTINATARIO = "contato@optalife.com.br"
 
 
@@ -75,6 +75,12 @@ def enviar_triagem_por_email(triagem: dict):
               </tr>
             </table>
 
+            <div style="text-align:center;margin-top:20px;margin-bottom:8px;">
+              <a href="https://wa.me/{numero_wa}" style="display:inline-block;background:#25D366;color:white;font-size:16px;font-weight:bold;padding:14px 32px;border-radius:8px;text-decoration:none;">
+                💬 Abrir conversa no WhatsApp
+              </a>
+            </div>
+
             <h3 style="color: #0a5c8a; border-bottom: 1px solid #cce; padding-bottom: 6px; margin-top: 24px;">
               Descrição do Caso Clínico
             </h3>
@@ -104,7 +110,7 @@ def enviar_triagem_por_email(triagem: dict):
                 "Content-Type": "application/json"
             },
             json={
-                "from": f"Sofia OptaLife <{EMAIL_REMETENTE}>",
+                "from": f"Olívia OptaLife <{EMAIL_REMETENTE}>",
                 "to": [EMAIL_DESTINATARIO],
                 "subject": assunto,
                 "html": corpo_html
